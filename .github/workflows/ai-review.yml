@@ -1,0 +1,26 @@
+name: AI Review (Placeholder)
+
+on:
+  pull_request:
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Explain placeholder mode
+        run: |
+          echo "AI review is optional placeholder right now."
+          echo "Promote to required check after workflow stabilizes."
+      - name: Check secret wiring (no values printed)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY: configured"; else echo "OPENAI_API_KEY: missing"; fi
+          if [ -n "$ANTHROPIC_API_KEY" ]; then echo "ANTHROPIC_API_KEY: configured"; else echo "ANTHROPIC_API_KEY: missing"; fi
+      - name: Codex review hook
+        run: echo "TODO: connect Codex review command"
+      - name: Claude review hook
+        run: echo "TODO: connect Claude review command"

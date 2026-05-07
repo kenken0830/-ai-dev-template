@@ -1,0 +1,23 @@
+name: Risk Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  risk-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set allow flag from risk-accepted label
+        run: |
+          if [[ "${{ contains(github.event.pull_request.labels.*.name, 'risk-accepted') }}" == "true" ]]; then
+            echo "ALLOW_HIGH_RISK=true" >> "$GITHUB_ENV"
+            echo "⚠️ risk-accepted label is present: high-risk can pass with human acceptance."
+          else
+            echo "ALLOW_HIGH_RISK=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Run risk gate
+        run: python3 scripts/ai/risk_gate.py

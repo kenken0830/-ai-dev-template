@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup runtime
+        run: |
+          echo "Set up project runtime here (node/python/go etc.)"
+      - name: Lint
+        run: |
+          echo "Run lint here"
+      - name: Typecheck
+        run: |
+          echo "Run typecheck here"
+      - name: Test
+        run: |
+          echo "Run tests here"
